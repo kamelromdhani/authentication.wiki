@@ -1,0 +1,128 @@
+= Authentication Methods, Techniques, and Protocols
+
+Authentication is a critical component of information security that ensures only authorized individuals or systems can access resources, services, or data. Various methods, techniques, and protocols are used to authenticate users or systems across different applications, environments, and networks. Below is an overview of the key _authentication methods_, _techniques_, and _protocols_:
+
+== 1. Authentication Methods
+
+Authentication methods are the mechanisms used to verify the identity of a user or system. Common methods include:
+
+=== a. Single-Factor Authentication (SFA)
+* Requires only one piece of information to verify a user’s identity (e.g., password).
+* _Examples_: Username and password combination.
+  
+=== b. Two-Factor Authentication (2FA)
+* Requires two independent authentication factors to verify identity.
+* _Examples_: Password (something you know) + a One-Time Password (OTP) sent to your phone (something you have).
+
+=== c. Multi-Factor Authentication (MFA)
+* Extends 2FA by requiring additional factors, which can include:
+  1. _Something you know_ (e.g., password).
+  2. _Something you have_ (e.g., mobile device or hardware token).
+  3. _Something you are_ (e.g., biometrics like fingerprint, facial recognition).
+  4. _Somewhere you are_ (e.g., location-based authentication).
+  5. _Something you do_ (e.g., behavioral patterns).
+
+=== d. Passwordless Authentication
+* Eliminates the need for passwords, often relying on biometrics or possession-based factors.
+* _Examples_: Magic links, biometrics (fingerprint or face), FIDO2 tokens, or mobile push notifications.
+
+=== e. Biometric Authentication
+* Uses biological characteristics to authenticate users.
+* _Examples_: Fingerprint scan, facial recognition, retina/iris scan, voice recognition.
+
+=== f. Risk-Based Authentication (RBA)
+* Adjusts the level of authentication required based on risk factors like location, device, behavior, or past user patterns.
+* _Examples_: Enhanced authentication when accessing from a new location or device.
+
+=== g. Single Sign-On (SSO)
+* Allows users to authenticate once and gain access to multiple applications or services without needing to re-enter credentials.
+* Often implemented in enterprise environments for improving user experience and security.
+* _Examples_: Enterprise SSO using protocols like SAML, OAuth, or OpenID Connect (OIDC).
+
+== 2. Authentication Techniques
+
+These are the strategies and systems used to implement authentication methods securely.
+
+=== a. Knowledge-Based Authentication (KBA)
+* _Static KBA_: Relies on pre-determined information (e.g., security questions).
+* _Dynamic KBA_: Uses real-time data (e.g., data from credit reports or public records) to verify identity.
+
+=== b. Token-Based Authentication
+* Involves issuing a token after a user successfully logs in, which is used for subsequent authentications without having to repeatedly enter credentials.
+* Tokens are usually stateless and include encoded user data.
+* _Examples_: OAuth tokens, JSON Web Tokens (JWT), session tokens, Kerberos tickets.
+
+=== c. JSON Web Token (JWT) Authentication
+* JWTs are compact, URL-safe tokens that represent claims (user data or permissions) securely.
+* A JWT contains a header, payload, and signature, and is typically used in modern web applications for stateless authentication.
+* _Use case_: Web API authentication, where the JWT is stored in the browser and sent with each request for authorization.
+
+=== d. Certificate-Based Authentication
+* Involves the use of digital certificates to prove identity.
+* _Examples_: SSL/TLS certificates, client certificates in mutual TLS (mTLS).
+
+=== e. Smart Cards and Hardware Tokens
+* Requires the user to possess a physical card or token.
+* _Examples_: YubiKey (FIDO2), RSA SecurID tokens, smart cards used in corporate environments.
+
+=== f. One-Time Passwords (OTPs)
+* A password that is valid for only one login session or transaction, typically delivered via SMS, email, or apps.
+* _Examples_: Time-based OTP (TOTP), SMS OTP, Google Authenticator, Duo.
+
+=== g. Behavioral Authentication
+* Monitors user behavior (e.g., typing speed, mouse movements, and navigation patterns) to assess identity.
+* _Examples_: Behavioral biometrics or AI-based continuous authentication techniques.
+
+=== h. Session-Based Authentication
+* Involves storing user authentication data (like session tokens) on the server after successful login. The server uses a session identifier to maintain the state between user and server.
+* _Use case_: Common in traditional web applications where user sessions are stored in server memory or databases.
+
+=== i. Basic Authentication
+* Requires users to provide a username and password, which is then sent encoded (but not encrypted) in each request.
+* Simple but insecure if used without encryption (e.g., over HTTPS).
+* _Use case_: Common in legacy systems or APIs with minimal security requirements.
+
+== 3. Authentication Protocols
+
+Protocols define the rules for how authentication should take place in systems, networks, or applications.
+
+=== a. Kerberos
+* A network authentication protocol that uses tickets to allow nodes to prove their identity securely.
+* Commonly used in enterprise environments (e.g., Windows Active Directory).
+
+=== b. OAuth 2.0
+* An open standard for token-based authentication and authorization, allowing third-party apps to securely access user data without exposing credentials.
+* OAuth issues access tokens, allowing limited, granular access to resources.
+* _Use case_: Granting apps limited access to resources like Google, Facebook, or GitHub accounts.
+
+=== c. OpenID Connect (OIDC)
+* Built on top of OAuth 2.0, OIDC adds an identity layer, enabling authentication of users, not just authorization.
+* _Use case_: Social logins (e.g., “Login with Google” or “Login with Facebook”).
+
+=== d. SAML (Security Assertion Markup Language)
+* An XML-based protocol used for single sign-on (SSO) by exchanging authentication and authorization data between parties.
+* Commonly used in enterprise SSO solutions.
+
+=== e. RADIUS (Remote Authentication Dial-In User Service)
+* A protocol for authenticating and authorizing users accessing a network, especially in Wi-Fi networks, VPNs, and enterprise networks.
+
+=== f. TACACS+ (Terminal Access Controller Access-Control System Plus)
+* Cisco's proprietary protocol for centralized authentication and authorization of users accessing network devices.
+
+=== g. LDAP (Lightweight Directory Access Protocol)
+* A protocol for accessing and maintaining distributed directory information services. Often used to authenticate users within networks.
+
+=== h. FIDO2/WebAuthn
+* A modern authentication standard that eliminates passwords by using public-key cryptography to authenticate users based on biometrics or hardware tokens.
+* _Use case_: Passwordless login using hardware tokens like YubiKey.
+
+=== i. NTLM (NT LAN Manager)
+* A Microsoft proprietary protocol for Windows-based systems, now largely deprecated in favor of Kerberos but still used in legacy systems.
+
+== Summary of Key Points
+
+* _Methods_: Authentication methods include SFA, 2FA, MFA, passwordless, biometric, risk-based authentication, and SSO.
+* _Techniques_: Techniques range from KBA, token-based (JWT), certificate-based, biometric, hardware-based, OTP, session-based, behavioral, and basic authentication.
+* _Protocols_: Important protocols for implementing authentication include Kerberos, OAuth 2.0, OIDC, SAML, RADIUS, TACACS+, LDAP, and FIDO2.
+
+Each of these methods, techniques, and protocols is used depending on the security requirements, user experience goals, and the specific use case scenario. For example, SSO and OAuth 2.0 are commonly used in web applications, while Kerberos is prevalent in corporate environments.
